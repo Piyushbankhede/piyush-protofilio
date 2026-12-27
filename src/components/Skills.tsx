@@ -1,60 +1,112 @@
 import React from 'react';
-import { Cloud, Container, GitBranch, Settings, Monitor, Code } from 'lucide-react';
+import {
+  Cloud,
+  GitBranch,
+  FileCode2,
+  Activity,
+  Terminal,
+  Wrench,
+} from 'lucide-react';
+import Reveal from './Reveal';
+
+interface SkillCategory {
+  title: string;
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+  skills: string[];
+}
+
+const skillCategories: SkillCategory[] = [
+  {
+    title: 'Cloud',
+    subtitle: 'Public cloud platforms & core services',
+    icon: Cloud,
+    skills: ['AWS', 'Azure', 'GCP'],
+  },
+  {
+    title: 'DevOps',
+    subtitle: 'Containers, orchestration & delivery',
+    icon: GitBranch,
+    skills: ['Docker', 'Kubernetes', 'Jenkins', 'GitLab CI/CD', 'Argo CD'],
+  },
+  {
+    title: 'Infrastructure as Code',
+    subtitle: 'Automated provisioning & configuration',
+    icon: FileCode2,
+    skills: ['Terraform', 'Ansible', 'CloudFormation'],
+  },
+  {
+    title: 'Monitoring',
+    subtitle: 'Metrics, dashboards & observability',
+    icon: Activity,
+    skills: ['Prometheus', 'Grafana', 'CloudWatch'],
+  },
+  {
+    title: 'Programming & Scripting',
+    subtitle: 'Automation scripts & declarative configs',
+    icon: Terminal,
+    skills: ['Python', 'Bash', 'YAML'],
+  },
+  {
+    title: 'Tools',
+    subtitle: 'Version control, OS & DevSecOps utilities',
+    icon: Wrench,
+    skills: ['Git', 'GitHub', 'Linux', 'Helm', 'SonarQube', 'Trivy'],
+  },
+];
 
 const Skills: React.FC = () => {
-  const skills = [
-    { name: 'AWS', icon: Cloud, level: 90 },
-    { name: 'Kubernetes', icon: Container, level: 85 },
-    { name: 'Docker', icon: Container, level: 95 },
-    { name: 'Terraform', icon: Code, level: 80 },
-    { name: 'Jenkins', icon: Settings, level: 85 },
-    { name: 'Ansible', icon: Settings, level: 75 },
-    { name: 'Linux', icon: Monitor, level: 90 },
-    { name: 'Git/GitHub', icon: GitBranch, level: 90 },
-    { name: 'Python', icon: Code, level: 80 },
-    { name: 'Shell Script', icon: Code, level: 85 },
-    { name: 'Prometheus', icon: Monitor, level: 70 },
-    { name: 'Grafana', icon: Monitor, level: 75 },
-    
-    ,
-    
-  ];
-
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50 dark:from-gray-900 dark:to-gray-800 transition-all duration-500">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Technical Skills
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-500 to-purple-500 mx-auto"></div>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
-            <div
-              key={skill.name}
-              className="group bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-teal-500/20 border border-gray-200 dark:border-gray-700"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="mb-4 p-3 bg-teal-100 dark:bg-teal-900/30 rounded-full group-hover:bg-teal-200 dark:group-hover:bg-teal-800/50 transition-all duration-300">
-                  <skill.icon className="w-8 h-8 text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform duration-300" />
-                </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                  {skill.name}
-                </h3>
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                  <div
-                    className="bg-gradient-to-r from-teal-500 to-purple-500 h-2 rounded-full transition-all duration-1000 ease-out"
-                    style={{ width: `${skill.level}%` }}
-                  ></div>
-                </div>
-                <span className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  {skill.level}%
-                </span>
-              </div>
+    <section id="skills" className="py-20 lg:py-24 bg-white scroll-mt-16">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 lg:mb-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent-dark mb-3">
+                Technical Skills
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+                Tools &amp; technologies across the delivery lifecycle.
+              </h2>
             </div>
+            <p className="text-sm text-navy-muted max-w-xs">
+              Organized by domain for quick scanning across cloud, automation, and reliability stacks.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillCategories.map((category, idx) => (
+            <Reveal key={category.title} delay={idx * 60}>
+              <div className="group h-full bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card hover:shadow-card-hover hover:border-teal-accent-border transition-all duration-300">
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-teal-accent-light border border-teal-accent-border flex items-center justify-center flex-shrink-0 group-hover:bg-teal-accent group-hover:border-teal-accent transition-colors duration-300">
+                      <category.icon className="w-5 h-5 text-teal-accent-dark group-hover:text-white transition-colors duration-300" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-navy leading-snug">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-navy-muted mt-0.5">
+                        {category.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 rounded-lg bg-surface-soft border border-slate-200/80 text-sm font-medium text-navy hover:border-teal-accent hover:bg-teal-accent-light/60 hover:text-teal-accent-dark transition-colors duration-200"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

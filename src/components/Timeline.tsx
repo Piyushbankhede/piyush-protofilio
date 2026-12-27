@@ -1,95 +1,146 @@
 import React from 'react';
-import { Calendar, MapPin, Award, ExternalLink } from 'lucide-react';
+import { Briefcase, Calendar, Layers, CheckCircle2 } from 'lucide-react';
+import Reveal from './Reveal';
+
+interface ExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  badge?: string;
+  icon: React.ComponentType<{ className?: string }>;
+  summary: string;
+  responsibilities: string[];
+  tags: string[];
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    period: 'Jan 2025 – Present',
+    role: 'Technical Intern',
+    organization: 'Linux World Pvt Ltd',
+    badge: 'Current',
+    icon: Briefcase,
+    summary:
+      'Hands-on internship focused on designing, provisioning, and automating AWS cloud infrastructure and container-based delivery pipelines.',
+    responsibilities: [
+      'Designed and deployed secure, scalable cloud infrastructures using AWS services including EC2, S3, RDS, VPC, Load Balancer, CloudWatch, and CloudTrail.',
+      'Developed CI/CD pipelines using Jenkins and Ansible for automated testing and deployments.',
+      'Automated application deployment using Docker and Kubernetes for improved resource utilization.',
+      'Implemented Infrastructure as Code (IaC) with Terraform for consistent, repeatable provisioning.',
+      'Collaborated using GitHub for version control, code tracking, and pull request workflows.',
+    ],
+    tags: ['AWS', 'Terraform', 'Jenkins', 'Ansible', 'Docker', 'Kubernetes', 'GitHub'],
+  },
+  {
+    period: 'Oct 2024 – Present',
+    role: 'DevOps Engineering & Cloud Projects',
+    organization: 'Practical Applied Learning',
+    icon: Layers,
+    summary:
+      'Building end-to-end infrastructure automation, GitOps workflows, monitoring stacks, and DevSecOps pipelines to reinforce real-world reliability skills.',
+    responsibilities: [
+      'Explored and implemented EKS cluster deployments with Istio service mesh, Argo CD, and Helm charts.',
+      'Configured observability stacks using Prometheus and Grafana for Kubernetes workload monitoring.',
+      'Built shell scripting and Ansible automation workflows for AWS resource auditing and server configuration.',
+    ],
+    tags: ['EKS', 'Argo CD', 'Istio', 'Helm', 'Prometheus', 'Grafana', 'Bash'],
+  },
+];
 
 const Timeline: React.FC = () => {
-  const events = [
-    {
-      date: 'Jan 2025 – Present',
-      title: 'Technical Intern',
-      company: 'Linux World Pvt Ltd',
-      description: 'AWS infra, CI/CD pipelines, Docker + Kubernetes, Terraform',
-      icon: MapPin,
-      current: true,
-    },
-    {
-      date: 'Dec 2024',
-      title: '7-Day DevOps Workshop',
-      company: 'Vimal Daga',
-      description: 'Docker, GitHub, Linux, Shell Scripting',
-      icon: Award,
-      hasCertificate: true,
-    },
-    {
-      date: 'Oct 2024',
-      title: 'Started DevOps Projects',
-      company: 'Personal Learning',
-      description: 'EKS, Istio, ArgoCD, Helm',
-      icon: Calendar,
-    },
-    {
-      date: 'Aug 2025',
-      title: 'Graduated',
-      company: 'Sagar Institute of Science, Tech & Engg, Bhopal',
-      description: 'Bachelor of Technology',
-      icon: Award,
-    },
-  ];
-
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50 dark:from-gray-900 dark:to-gray-800 transition-all duration-500">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Learning Journey
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-500 to-purple-500 mx-auto"></div>
-        </div>
+    <section id="experience" className="py-20 lg:py-24 bg-white scroll-mt-16">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="max-w-2xl mb-12 lg:mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent-dark mb-3">
+              Experience
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+              Practical experience &amp; engineering responsibilities.
+            </h2>
+          </div>
+        </Reveal>
 
         <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-teal-500 to-purple-500"></div>
+          {/* Vertical timeline rule */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute left-5 top-3 bottom-3 w-px bg-slate-200"
+          />
 
-          {events.map((event, index) => (
-            <div key={index} className="relative flex items-start mb-12 group">
-              {/* Timeline dot */}
-              <div className="absolute left-6 w-4 h-4 bg-white dark:bg-gray-800 border-4 border-teal-500 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-              
-              {/* Content */}
-              <div className="ml-20 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 border border-gray-200 dark:border-gray-700">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <event.icon className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-                      <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
-                        {event.date}
-                      </span>
-                      {event.current && (
-                        <span className="px-2 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs rounded-full">
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                      {event.title}
-                    </h3>
-                    <p className="text-teal-600 dark:text-teal-400 font-medium mb-2">
-                      {event.company}
-                    </p>
-                    <p className="text-gray-600 dark:text-gray-300">
-                      {event.description}
-                    </p>
+          <div className="space-y-8">
+            {experiences.map((item, idx) => (
+              <Reveal key={item.role} delay={idx * 80}>
+                <div className="relative sm:pl-14">
+                  {/* Timeline node */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:flex absolute left-[9px] top-6 w-[22px] h-[22px] rounded-full bg-white border-2 border-teal-accent items-center justify-center"
+                  >
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        item.badge ? 'bg-teal-accent' : 'bg-slate-300'
+                      }`}
+                    />
                   </div>
-                  
-                  {event.hasCertificate && (
-                    <button className="ml-4 flex items-center gap-1 px-3 py-1 bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-sm hover:bg-teal-200 dark:hover:bg-teal-800/50 transition-colors">
-                      <Award className="w-4 h-4" />
-                      Certificate
-                    </button>
-                  )}
+
+                  <article className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-card hover:shadow-card-hover hover:border-teal-accent-border transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                          <h3 className="text-xl font-bold text-navy">
+                            {item.role}
+                          </h3>
+                          {item.badge && (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-accent-light text-teal-accent-dark border border-teal-accent-border">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 text-sm font-medium text-teal-accent-dark">
+                          <item.icon className="w-4 h-4" />
+                          <span>{item.organization}</span>
+                        </div>
+                      </div>
+
+                      <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-navy-muted bg-surface-soft border border-slate-200/80 px-3 py-1.5 rounded-lg self-start whitespace-nowrap">
+                        <Calendar className="w-3.5 h-3.5 text-teal-accent" />
+                        {item.period}
+                      </div>
+                    </div>
+
+                    <p className="text-sm sm:text-[15px] text-navy-muted leading-relaxed mb-5">
+                      {item.summary}
+                    </p>
+
+                    <ul className="space-y-2.5 mb-6">
+                      {item.responsibilities.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-sm text-navy-muted leading-relaxed"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-teal-accent flex-shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-md bg-surface-soft text-xs font-mono font-medium text-navy-muted border border-slate-200/70"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
                 </div>
-              </div>
-            </div>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

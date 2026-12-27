@@ -1,114 +1,170 @@
 import React from 'react';
-import { Award, ExternalLink, Calendar } from 'lucide-react';
+import { Award, Calendar, GraduationCap, ExternalLink, Target } from 'lucide-react';
+import Reveal from './Reveal';
+
+const certifications = [
+  {
+    title: 'Docker Certification',
+    issuer: 'Cognitive Class',
+    date: '2024',
+    detail: 'Verified certification covering containerization fundamentals and Docker workflows.',
+  },
+  {
+    title: '7-Day DevOps Workshop',
+    issuer: 'Vimal Daga',
+    date: 'December 2024',
+    detail: 'Intensive hands-on training covering Docker, Linux, GitHub, and Shell Scripting.',
+  },
+  {
+    title: 'DevOps Internship Training',
+    issuer: 'Linux World Pvt Ltd',
+    date: 'January 2025 – Present',
+    detail: 'Practical cloud infrastructure, CI/CD pipelines, Kubernetes, Terraform, and GitHub.',
+  },
+];
+
+const plannedCerts = [
+  { name: 'CKAD', provider: 'CNCF', status: 'In Progress' },
+  { name: 'Azure Fundamentals', provider: 'Microsoft', status: 'Planned' },
+  { name: 'DevSecOps Workshop', provider: 'Technical Training', status: 'Planned' },
+];
 
 const Certifications: React.FC = () => {
   return (
-    <section className="py-20 bg-white dark:bg-gray-800 transition-all duration-500">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Certifications
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-500 to-purple-500 mx-auto"></div>
-        </div>
+    <section id="certifications" className="py-20 lg:py-24 bg-white scroll-mt-16">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="max-w-2xl mb-12 lg:mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent-dark mb-3">
+              Certifications &amp; Education
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+              Verified credentials, training &amp; academic background.
+            </h2>
+          </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Completed Certifications */}
-          <div className="space-y-6">
-            <div className="bg-gradient-to-r from-teal-50 to-purple-50 dark:from-teal-900/20 dark:to-purple-900/20 p-6 rounded-xl border border-teal-200 dark:border-teal-700 hover:shadow-lg transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-teal-100 dark:bg-teal-900/30 rounded-full">
-                  <Award className="w-6 h-6 text-teal-600 dark:text-teal-400" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                    7-Day DevOps Workshop
-                  </h3>
-                  <p className="text-teal-600 dark:text-teal-400 font-medium mb-2">
-                    Vimal Daga
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">
-                    Docker, Linux, GitHub, Shell Scripting
-                  </p>
-                  <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                    <Calendar className="w-4 h-4" />
-                    December 2024
+        {/* Certifications + Preview */}
+        <div className="grid lg:grid-cols-12 gap-8 mb-12">
+          <div className="lg:col-span-6 space-y-4">
+            {certifications.map((cert, idx) => (
+              <Reveal key={cert.title} delay={idx * 70}>
+                <div className="bg-surface-soft rounded-2xl p-6 border border-slate-200/80 hover:border-teal-accent-border hover:bg-white hover:shadow-card transition-all duration-300">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-teal-accent-light border border-teal-accent-border flex items-center justify-center flex-shrink-0">
+                      <Award className="w-5 h-5 text-teal-accent-dark" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                        <h3 className="text-base font-bold text-navy">
+                          {cert.title}
+                        </h3>
+                        <span className="inline-flex items-center gap-1 text-xs font-mono text-navy-muted whitespace-nowrap">
+                          <Calendar className="w-3.5 h-3.5 text-teal-accent" />
+                          {cert.date}
+                        </span>
+                      </div>
+                      <p className="text-sm font-medium text-teal-accent-dark mb-2">
+                        {cert.issuer}
+                      </p>
+                      <p className="text-sm text-navy-muted leading-relaxed">
+                        {cert.detail}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-r from-teal-50 to-purple-50 dark:from-teal-900/20 dark:to-purple-900/20 p-6 rounded-xl border border-teal-200 dark:border-teal-700 hover:shadow-lg transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-teal-100 dark:bg-teal-900/30 rounded-full">
-                  <Award className="w-6 h-6 text-teal-600 dark:text-teal-400" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                    Devops Internship
-                  </h3>
-                  <p className="text-teal-600 dark:text-teal-400 font-medium mb-2">
-                    Linux World Pvt Ltd
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">
-                    Hands-on cloud infra, CI/CD, K8s, Terraform, GitHub
-                  </p>
-                  <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                    <Calendar className="w-4 h-4" />
-                    January 2025 - Present
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Certificate Viewer */}
-          <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-              📜 Certificate Viewer
-            </h3>
-            <div className="aspect-video bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-teal-200 dark:border-teal-700 shadow-lg">
-              <iframe
-                src="https://drive.google.com/file/d/1zUG9jgx7K4H0xUB2MhETWJ042GT4iAY-/preview"
-                className="w-full h-full"
-                title="DevOps Workshop Certificate"
-                style={{
-                  border: 'none',
-                  borderRadius: '8px',
-                  boxShadow: '0 0 15px rgba(74, 157, 174, 0.3)',
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Future Certifications */}
-        <div className="mt-12">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
-            Future Goals
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: 'Azure Fundamentals', provider: 'Microsoft', status: 'Planned' },
-              { name: 'CKAD', provider: 'CNCF', status: 'In Progress' },
-              { name: 'DevSecOps Workshop', provider: 'Various', status: 'Planned' },
-            ].map((cert) => (
-              <div key={cert.name} className="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl border border-gray-200 dark:border-gray-600 hover:shadow-lg transition-all duration-300 opacity-75">
-                <div className="text-center">
-                  <Award className="w-8 h-8 text-gray-400 mx-auto mb-3" />
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-2">
-                    {cert.name}
-                  </h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    {cert.provider}
-                  </p>
-                  <span className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-xs rounded-full">
-                    {cert.status}
-                  </span>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
+
+          {/* Embedded Certificate Viewer */}
+          <Reveal className="lg:col-span-6" delay={120}>
+            <div className="h-full flex flex-col bg-surface-soft rounded-2xl p-5 sm:p-6 border border-slate-200/80">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 className="text-base font-bold text-navy">
+                    DevOps Workshop Certificate
+                  </h3>
+                  <p className="text-xs text-navy-muted">
+                    7-Day DevOps Workshop · Vimal Daga
+                  </p>
+                </div>
+                <a
+                  href="https://drive.google.com/file/d/1zUG9jgx7K4H0xUB2MhETWJ042GT4iAY-/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-accent-dark hover:text-teal-accent-hover transition-colors whitespace-nowrap"
+                >
+                  Open
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              <div className="relative flex-1 min-h-[260px] bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                <iframe
+                  src="https://drive.google.com/file/d/1zUG9jgx7K4H0xUB2MhETWJ042GT4iAY-/preview"
+                  title="7-Day DevOps Workshop Certificate"
+                  loading="lazy"
+                  className="w-full h-full min-h-[260px] border-0"
+                />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Education & Roadmap */}
+        <div className="grid lg:grid-cols-12 gap-8">
+          <Reveal className="lg:col-span-6">
+            <div className="h-full bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent-dark mb-4">
+                <GraduationCap className="w-4 h-4" />
+                Education
+              </div>
+              <h3 className="text-lg font-bold text-navy mb-1">
+                Bachelor of Technology (B.Tech)
+              </h3>
+              <p className="text-sm font-medium text-teal-accent-dark mb-3">
+                Sagar Institute of Science, Technology &amp; Engineering, Bhopal
+              </p>
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-navy-muted bg-surface-soft border border-slate-200/80 px-3 py-1.5 rounded-lg">
+                <Calendar className="w-3.5 h-3.5 text-teal-accent" />
+                Graduated August 2025
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal className="lg:col-span-6" delay={80}>
+            <div className="h-full bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-card">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent-dark mb-4">
+                <Target className="w-4 h-4" />
+                Certification Roadmap
+              </div>
+              <div className="grid sm:grid-cols-3 gap-3">
+                {plannedCerts.map((cert) => (
+                  <div
+                    key={cert.name}
+                    className="rounded-xl p-4 bg-surface-soft border border-slate-200/80"
+                  >
+                    <p className="text-sm font-semibold text-navy leading-snug mb-1">
+                      {cert.name}
+                    </p>
+                    <p className="text-xs text-navy-muted mb-2.5">
+                      {cert.provider}
+                    </p>
+                    <span
+                      className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+                        cert.status === 'In Progress'
+                          ? 'bg-teal-accent-light text-teal-accent-dark border-teal-accent-border'
+                          : 'bg-white text-navy-muted border-slate-200'
+                      }`}
+                    >
+                      {cert.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,75 +1,99 @@
 import React from 'react';
-import { Heart, Mail, Linkedin, Github } from 'lucide-react';
+import { Mail, Linkedin, Github } from 'lucide-react';
 
 const Footer: React.FC = () => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-gray-900 dark:bg-gray-950 text-white py-12 transition-all duration-500">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-8">
+    <footer className="bg-navy text-white">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand */}
-          <div>
-            <h3 className="text-2xl font-bold mb-4">
-              Piyush <span className="text-teal-400">Bankhede</span>
-            </h3>
-            <p className="text-gray-400 mb-4">
-              DevOps Engineer crafting scalable, secure infrastructure with automation and care.
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-2.5 mb-4">
+              <span className="w-8 h-8 rounded-lg bg-teal-accent text-white flex items-center justify-center font-bold text-xs tracking-wide">
+                PB
+              </span>
+              <span className="text-lg font-bold tracking-tight">
+                Piyush Bankhede
+              </span>
+            </div>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mb-5">
+              DevOps Engineer specializing in AWS cloud infrastructure, CI/CD automation, container orchestration, and reliable Infrastructure as Code.
             </p>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-2.5">
               <a
                 href="mailto:bankhedepiyush25@gmail.com"
-                className="p-2 bg-gray-800 rounded-full hover:bg-teal-600 transition-colors hover:scale-110 duration-300"
+                aria-label="Email Piyush Bankhede"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-teal-accent text-slate-200 hover:text-white flex items-center justify-center transition-colors duration-200"
               >
-                <Mail className="w-5 h-5" />
+                <Mail className="w-4 h-4" />
               </a>
               <a
                 href="https://linkedin.com/in/piyush-bankhede"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-gray-800 rounded-full hover:bg-blue-600 transition-colors hover:scale-110 duration-300"
+                aria-label="LinkedIn"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-teal-accent text-slate-200 hover:text-white flex items-center justify-center transition-colors duration-200"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
               <a
                 href="https://github.com/Piyushbankhede"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-gray-800 rounded-full hover:bg-gray-600 transition-colors hover:scale-110 duration-300"
+                aria-label="GitHub"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-teal-accent text-slate-200 hover:text-white flex items-center justify-center transition-colors duration-200"
               >
-                <Github className="w-5 h-5" />
+                <Github className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li><a href="#about" className="hover:text-teal-400 transition-colors">About</a></li>
-              <li><a href="#skills" className="hover:text-teal-400 transition-colors">Skills</a></li>
-              <li><a href="#projects" className="hover:text-teal-400 transition-colors">Projects</a></li>
-              <li><a href="#contact" className="hover:text-teal-400 transition-colors">Contact</a></li>
+          <div className="lg:col-span-3 lg:col-start-7">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 mb-4">
+              Navigation
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              {[
+                { label: 'About', href: '#about' },
+                { label: 'Skills', href: '#skills' },
+                { label: 'Experience', href: '#experience' },
+                { label: 'Projects', href: '#projects' },
+                { label: 'Certifications', href: '#certifications' },
+                { label: 'Contact', href: '#contact' },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="hover:text-teal-accent transition-colors duration-200"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Services</h4>
-            <ul className="space-y-2 text-gray-400">
+          {/* Focus Areas */}
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 mb-4">
+              Core Focus
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li>Cloud Infrastructure</li>
-              <li>CI/CD Pipelines</li>
+              <li>CI/CD Automation</li>
               <li>Container Orchestration</li>
               <li>Infrastructure as Code</li>
+              <li>Monitoring &amp; Reliability</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-          <p className="text-gray-400 flex items-center justify-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-500" /> by Piyush Bankhede
-          </p>
-          <p className="text-gray-500 text-sm mt-2">
-            © 2025 Piyush Bankhede. All rights reserved.
-          </p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>&copy; {year} Piyush Bankhede. All rights reserved.</p>
+          <p>DevOps Engineer · Cloud &amp; Infrastructure Automation</p>
         </div>
       </div>
     </footer>
